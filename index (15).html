@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>UśMieCH – Nowoczesna Klinika Stomatologiczna | Kalisz & Turek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════════ */
+:root {
+  --navy: #0D1B3E;
+  --navy-mid: #1a2d5a;
+  --navy-light: #243870;
+  --orange: #F47B20;
+  --orange-light: #F9A15A;
+  --teal: #2B9B8A;
+  --white: #FFFFFF;
+  --off-white: #F8F7F4;
+  --gray: #8A95A8;
+  --gray-light: #EEF0F4;
+  --text: #1A1F2E;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 8px 40px rgba(13,27,62,0.10);
+  --shadow-md: 0 20px 60px rgba(13,27,62,0.14);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; }
+
+/* ══════════════════════════════════════════
+   DEV BANNER
+══════════════════════════════════════════ */
+.dev-banner {
+  background: var(--navy); color: var(--orange);
+  text-align: center; padding: 9px 16px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px;
+  position: relative; z-index: 1001;
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 1000; display: flex; align-items: center; gap: 28px;
+  background: rgba(255,255,255,0.94); backdrop-filter: blur(24px);
+  border: 1px solid rgba(13,27,62,0.07); border-radius: 60px;
+  padding: 12px 28px; box-shadow: 0 6px 36px rgba(13,27,62,0.11);
+  transition: all 0.35s ease; white-space: nowrap;
+}
+nav.scrolled { top: 10px; padding: 10px 24px; box-shadow: 0 4px 20px rgba(13,27,62,0.16); }
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); font-weight: 800; }
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: var(--navy); font-size: 13.5px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-cta { background: var(--navy) !important; color: var(--white) !important; padding: 9px 22px; border-radius: 40px; font-weight: 600 !important; font-size: 13.5px !important; transition: background 0.2s !important; }
+.nav-cta:hover { background: var(--orange) !important; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.hamburger span { width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.3s; display: block; }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#home {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0A2540 0%, #0D1B3E 60%, #1a2d5a 100%);
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; padding: 120px 80px 80px; gap: 56px;
+  position: relative; overflow: hidden;
+}
+#home::before {
+  content: ''; position: absolute; top: -180px; right: -180px;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(244,123,32,0.13) 0%, transparent 68%);
+  border-radius: 50%; pointer-events: none;
+}
+#home::after {
+  content: ''; position: absolute; bottom: -120px; left: -120px;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(43,155,138,0.08) 0%, transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 560px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(244,123,32,0.14); border: 1px solid rgba(244,123,32,0.32);
+  color: var(--orange-light); padding: 7px 18px; border-radius: 60px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px; margin-bottom: 26px;
+  animation: fadeUp 0.6s ease 0.15s both;
+}
+.hero-badge-dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+h1.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 4.8vw, 62px);
+  color: var(--white); line-height: 1.1; margin-bottom: 20px;
+  font-weight: 800; letter-spacing: -0.02em;
+  animation: fadeUp 0.6s ease 0.25s both;
+}
+h1.hero-title em { color: var(--orange); font-style: italic; font-weight: 700; }
+.hero-sub {
+  font-size: 16.5px; color: rgba(255,255,255,0.68);
+  line-height: 1.68; margin-bottom: 34px; max-width: 480px;
+  animation: fadeUp 0.6s ease 0.35s both;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 38px; animation: fadeUp 0.6s ease 0.45s both; }
+.btn-primary {
+  background: var(--orange); color: white;
+  padding: 14px 30px; border-radius: 50px; font-weight: 600; font-size: 15px;
+  display: inline-flex; align-items: center; gap: 9px;
+  transition: all 0.3s; border: none; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(244,123,32,0.32);
+}
+.btn-primary:hover { background: #e06910; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(244,123,32,0.42); }
+.btn-outline {
+  background: transparent; color: white;
+  padding: 14px 30px; border-radius: 50px; font-weight: 600; font-size: 15px;
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1.5px solid rgba(255,255,255,0.28); transition: all 0.3s; cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); background: rgba(244,123,32,0.07); }
+.hero-stats {
+  display: flex; gap: 36px; padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: fadeUp 0.6s ease 0.55s both;
+}
+.stat { display: flex; flex-direction: column; gap: 3px; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 30px; color: white; font-weight: 800; letter-spacing: -0.5px; }
+.stat-num span { color: var(--orange); }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
+.trust-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; animation: fadeUp 0.6s ease 0.65s both; }
+.trust-pill {
+  background: rgba(255,255,255,0.08); border-radius: 60px;
+  padding: 6px 14px; font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.75); display: inline-flex; align-items: center; gap: 6px;
+}
+
+/* Hero Visual */
+.hero-visual { position: relative; z-index: 2; animation: fadeLeft 0.8s ease 0.3s both; }
+@keyframes fadeLeft { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+.hero-img-wrap {
+  border-radius: 28px; overflow: hidden;
+  aspect-ratio: 16/11; max-width: 520px; width: 100%;
+  margin-left: auto; position: relative;
+  box-shadow: 0 28px 60px rgba(0,0,0,0.35);
+}
+.hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.hero-card {
+  position: absolute; background: white; border-radius: 16px;
+  padding: 12px 18px; box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+  display: flex; align-items: center; gap: 12px; transition: transform 0.25s;
+}
+.hero-card:hover { transform: translateY(-3px); }
+.hero-card.card-rating { bottom: -16px; left: -18px; border-left: 4px solid var(--orange); }
+.hero-card.card-booking { top: 20px; right: -18px; background: var(--orange); color: white; }
+.card-rating .stars { color: #F5B041; font-size: 11px; letter-spacing: 2px; margin-bottom: 2px; }
+.card-rating .rating-num { font-size: 19px; font-weight: 800; color: var(--navy); }
+.card-rating .rating-label { font-size: 10px; color: var(--gray); }
+.card-booking .book-icon { font-size: 22px; }
+.card-booking .book-text { font-size: 12px; font-weight: 700; }
+.card-booking .book-sub { font-size: 10px; opacity: 0.85; }
+
+/* ══════════════════════════════════════════
+   TRUST BAR
+══════════════════════════════════════════ */
+.trust-bar {
+  background: var(--off-white); padding: 28px 80px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 52px; flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 11px; color: var(--navy); font-size: 14.5px; font-weight: 500; }
+.trust-icon { width: 42px; height: 42px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════
+   SHARED SECTION BASE
+══════════════════════════════════════════ */
+section { padding: 96px 80px; }
+.section-label { display: inline-block; color: var(--orange); font-weight: 700; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.2vw, 50px); color: var(--navy); line-height: 1.15; margin-bottom: 18px; }
+.section-title em { color: var(--orange); font-style: italic; }
+.section-sub { font-size: 16.5px; color: var(--gray); line-height: 1.7; max-width: 520px; }
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+#services { background: var(--white); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; gap: 32px; flex-wrap: wrap; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.service-card {
+  background: var(--off-white); border-radius: var(--radius);
+  padding: 34px 30px 60px; position: relative; overflow: hidden;
+  transition: all 0.38s ease; cursor: pointer; border: 2px solid transparent;
+}
+.service-card::before {
+  content: ''; position: absolute; inset: 0; background: var(--navy);
+  transform: scaleY(0); transform-origin: bottom; transition: transform 0.38s ease;
+  border-radius: var(--radius);
+}
+.service-card:hover::before { transform: scaleY(1); }
+.service-card:hover { border-color: var(--orange); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.service-card:hover .service-name, .service-card:hover .service-desc, .service-card:hover .service-number { color: white; }
+.service-card:hover .service-icon { background: var(--orange); }
+.service-card:hover .service-arrow { background: var(--orange); color: white; }
+.service-number { font-family: 'Playfair Display', serif; font-size: 12px; color: var(--orange); font-weight: 700; letter-spacing: 1.5px; margin-bottom: 18px; position: relative; z-index: 2; transition: color 0.38s; }
+.service-icon { width: 50px; height: 50px; background: white; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 22px; position: relative; z-index: 2; transition: background 0.38s; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+.service-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 10px; position: relative; z-index: 2; transition: color 0.38s; }
+.service-desc { font-size: 13.5px; color: var(--gray); line-height: 1.7; position: relative; z-index: 2; transition: color 0.38s; }
+.service-arrow { position: absolute; bottom: 24px; right: 24px; width: 34px; height: 34px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; z-index: 2; transition: all 0.3s; box-shadow: 0 2px 7px rgba(0,0,0,0.1); }
+
+/* ══════════════════════════════════════════
+   BEFORE / AFTER – MODERN SLIDER
+══════════════════════════════════════════ */
+#transformations {
+  background: linear-gradient(160deg, #0A2540 0%, #0D1B3E 50%, #152848 100%);
+  padding: 96px 80px;
+  position: relative; overflow: hidden;
+}
+#transformations::before {
+  content: ''; position: absolute; top: -200px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(244,123,32,0.1) 0%, transparent 65%);
+  border-radius: 50%; pointer-events: none;
+}
+.transform-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 28px; position: relative; z-index: 2; }
+#transformations .section-label { color: var(--orange-light); }
+#transformations .section-title { color: var(--white); }
+.transform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; z-index: 2; }
+
+/* Individual Before/After Card */
+.ba-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px; overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.ba-card:hover { transform: translateY(-7px); box-shadow: 0 28px 64px rgba(0,0,0,0.35); }
+
+/* Slider container */
+.ba-slider {
+  position: relative; height: 280px; overflow: hidden;
+  cursor: col-resize; user-select: none; border-radius: 12px 12px 0 0;
+}
+.ba-img-before, .ba-img-after {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.ba-img-before img, .ba-img-after img {
+  width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+}
+.ba-img-before img { filter: saturate(0.35) brightness(0.72); }
+.ba-img-after img { filter: saturate(1.08) brightness(1.02); }
+/* The "after" panel is clipped from the right based on slider position */
+.ba-img-after { clip-path: inset(0 50% 0 0); }
+
+/* Divider line */
+.ba-divider {
+  position: absolute; top: 0; bottom: 0;
+  left: 50%; transform: translateX(-50%);
+  width: 3px; background: white; z-index: 10;
+  pointer-events: none;
+}
+.ba-handle {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  background: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  font-size: 14px; font-weight: 700; color: var(--navy);
+  z-index: 11; pointer-events: none;
+  transition: transform 0.15s ease;
+}
+.ba-handle svg { width: 18px; height: 18px; fill: var(--navy); }
+.ba-slider:active .ba-handle { transform: translate(-50%,-50%) scale(1.12); }
+
+/* Labels on image */
+.ba-label {
+  position: absolute; bottom: 12px; z-index: 12;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+  color: white; font-size: 10px; font-weight: 700;
+  letter-spacing: 1.8px; padding: 4px 10px; border-radius: 30px;
+  pointer-events: none;
+}
+.ba-label-before { left: 12px; }
+.ba-label-after { right: 12px; }
+
+/* Card info */
+.ba-info { padding: 20px 22px; }
+.ba-treatment { color: var(--orange-light); font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
+.ba-title { font-family: 'Playfair Display', serif; color: white; font-size: 17px; margin-bottom: 8px; }
+.ba-snippet { color: rgba(255,255,255,0.48); font-size: 13px; line-height: 1.65; }
+.ba-read-more { color: var(--orange-light); font-size: 12.5px; font-weight: 600; margin-top: 10px; display: inline-flex; align-items: center; gap: 5px; transition: gap 0.2s; }
+.ba-read-more:hover { gap: 8px; }
+
+/* ══════════════════════════════════════════
+   WHY US
+══════════════════════════════════════════ */
+#why { background: var(--off-white); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 56px; }
+.why-visual { position: relative; }
+.why-img-circle { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; max-width: 370px; margin: 0 auto; box-shadow: 0 30px 80px rgba(13,27,62,0.2); }
+.why-img-circle img { width: 100%; height: 100%; object-fit: cover; }
+.why-card-float { position: absolute; background: white; border-radius: 15px; padding: 14px 18px; box-shadow: 0 10px 36px rgba(0,0,0,0.11); }
+.why-card-float.c1 { top: 18px; right: 0; }
+.why-card-float.c2 { bottom: 36px; left: -8px; }
+.cf-val { font-size: 19px; font-weight: 700; color: var(--navy); }
+.cf-label { font-size: 10.5px; color: var(--gray); }
+.why-features { display: flex; flex-direction: column; gap: 26px; margin-top: 38px; }
+.why-feat { display: flex; align-items: flex-start; gap: 18px; }
+.why-feat-icon { width: 50px; height: 50px; background: var(--navy); border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; transition: background 0.3s; }
+.why-feat:hover .why-feat-icon { background: var(--orange); }
+.why-feat-title { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--navy); margin-bottom: 5px; }
+.why-feat-text { font-size: 13.5px; color: var(--gray); line-height: 1.65; }
+
+/* ══════════════════════════════════════════
+   TEAM
+══════════════════════════════════════════ */
+#team { background: var(--white); }
+.team-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; flex-wrap: wrap; gap: 28px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.team-card { border-radius: var(--radius); overflow: hidden; background: var(--off-white); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+.team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.team-photo { width: 100%; aspect-ratio: 0.82; overflow: hidden; position: relative; }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.4s; }
+.team-card:hover .team-photo img { transform: scale(1.05); }
+.team-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,27,62,0.96) 0%, rgba(13,27,62,0.25) 55%, transparent 100%);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; align-items: flex-end; flex-direction: column;
+  justify-content: flex-end; gap: 9px; z-index: 3; padding: 18px;
+}
+.team-card:hover .team-overlay { opacity: 1; }
+.team-overlay-text { color: rgba(255,255,255,0.82); font-size: 12px; line-height: 1.6; }
+.team-overlay-btn { background: var(--orange); color: white; padding: 7px 16px; border-radius: 30px; font-size: 11.5px; font-weight: 600; align-self: flex-start; }
+.team-info { padding: 18px 20px; }
+.team-name { font-family: 'Playfair Display', serif; font-size: 16.5px; color: var(--navy); margin-bottom: 3px; }
+.team-role { font-size: 11.5px; color: var(--orange); font-weight: 600; }
+
+/* ══════════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════════ */
+#reviews {
+  background: linear-gradient(160deg, #0A2540 0%, #0D1B3E 100%);
+  padding: 96px 80px;
+}
+#reviews .section-label { color: var(--orange-light); }
+#reviews .section-title { color: var(--white); }
+.reviews-header { margin-bottom: 52px; }
+.reviews-slider { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.review-card {
+  background: rgba(255,255,255,0.05); border-radius: var(--radius);
+  padding: 32px 28px; border: 1px solid rgba(255,255,255,0.07);
+  position: relative; transition: transform 0.3s, box-shadow 0.3s;
+}
+.review-card:hover { transform: translateY(-5px); box-shadow: 0 24px 56px rgba(0,0,0,0.25); }
+.review-quote { font-family: 'Playfair Display', serif; font-size: 56px; color: var(--orange); line-height: 0.55; margin-bottom: 18px; opacity: 0.55; }
+.review-text { color: rgba(255,255,255,0.82); font-size: 14.5px; line-height: 1.78; margin-bottom: 26px; font-style: italic; }
+.review-stars { color: #FFD700; font-size: 13px; margin-bottom: 14px; letter-spacing: 1px; }
+.review-author { display: flex; align-items: center; gap: 13px; }
+.review-avatar { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid var(--orange); }
+.review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.review-name { font-weight: 600; color: white; font-size: 14px; }
+.review-date { font-size: 11.5px; color: rgba(255,255,255,0.38); }
+.review-treatment {
+  position: absolute; top: 24px; right: 24px;
+  background: rgba(244,123,32,0.14); color: var(--orange-light);
+  padding: 4px 11px; border-radius: 30px; font-size: 10.5px; font-weight: 600;
+}
+.reviews-source-row { display: flex; gap: 20px; margin-top: 40px; align-items: center; flex-wrap: wrap; }
+.source-badge {
+  display: flex; align-items: center; gap: 9px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 10px 18px; font-size: 13px; color: rgba(255,255,255,0.65);
+}
+.source-badge strong { color: white; }
+
+/* ══════════════════════════════════════════
+   PRICING
+══════════════════════════════════════════ */
+#pricing { background: var(--off-white); }
+.pricing-header { margin-bottom: 52px; }
+.price-search {
+  display: flex; align-items: center; gap: 11px;
+  background: white; border: 1.5px solid var(--gray-light);
+  border-radius: 50px; padding: 11px 22px; margin-bottom: 28px; max-width: 380px;
+  transition: border-color 0.2s;
+}
+.price-search:focus-within { border-color: var(--orange); }
+.price-search input { border: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 14.5px; color: var(--text); flex: 1; background: transparent; }
+.price-table { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.price-table-header { display: grid; grid-template-columns: 1fr 170px 150px 90px; background: var(--navy); padding: 14px 26px; gap: 14px; }
+.price-col-head { font-size: 10.5px; font-weight: 700; letter-spacing: 1.8px; color: rgba(255,255,255,0.55); text-transform: uppercase; }
+.price-category { border-bottom: 1px solid var(--gray-light); }
+.price-cat-header { display: grid; grid-template-columns: 1fr 170px 150px 90px; padding: 18px 26px; gap: 14px; align-items: center; cursor: pointer; transition: background 0.2s; user-select: none; }
+.price-cat-header:hover { background: var(--off-white); }
+.price-cat-header.active { background: rgba(244,123,32,0.04); }
+.price-cat-name { font-weight: 700; font-size: 14px; color: var(--navy); }
+.price-cat-toggle { width: 26px; height: 26px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-left: auto; transition: all 0.3s; flex-shrink: 0; }
+.price-cat-header.active .price-cat-toggle { background: var(--orange); transform: rotate(45deg); }
+.price-items { display: none; }
+.price-items.open { display: block; }
+.price-item { display: grid; grid-template-columns: 1fr 170px 150px 90px; padding: 13px 26px; gap: 14px; align-items: center; border-top: 1px solid var(--gray-light); background: #FAFAFA; transition: background 0.2s; }
+.price-item:hover { background: rgba(244,123,32,0.03); }
+.price-item-name { font-size: 13.5px; color: var(--text); padding-left: 14px; }
+.price-item-area, .price-item-qty { font-size: 12.5px; color: var(--gray); }
+.price-item-price { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+.price-download { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: white; padding: 11px 22px; border-radius: 40px; font-size: 13.5px; font-weight: 600; margin-top: 22px; transition: background 0.2s; }
+.price-download:hover { background: var(--orange); }
+
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+#faq { background: var(--white); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 52px; align-items: start; }
+.faq-list { display: flex; flex-direction: column; gap: 14px; }
+.faq-item { border: 1.5px solid var(--gray-light); border-radius: var(--radius-sm); overflow: hidden; transition: border-color 0.2s; }
+.faq-item.open { border-color: var(--orange); box-shadow: 0 4px 20px rgba(244,123,32,0.08); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; cursor: pointer; gap: 14px; user-select: none; }
+.faq-q-text { font-weight: 600; font-size: 14.5px; color: var(--navy); line-height: 1.4; }
+.faq-icon { width: 26px; height: 26px; background: var(--gray-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; transition: all 0.3s; }
+.faq-item.open .faq-icon { background: var(--orange); color: white; transform: rotate(45deg); }
+.faq-a { padding: 0 22px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; font-size: 13.5px; color: var(--gray); line-height: 1.75; }
+.faq-item.open .faq-a { max-height: 180px; padding: 0 22px 18px; }
+.faq-cta-box { background: var(--navy); border-radius: var(--radius); padding: 36px; }
+.faq-cta-img { width: 100%; height: 170px; border-radius: 14px; overflow: hidden; margin-bottom: 22px; }
+.faq-cta-img img { width: 100%; height: 100%; object-fit: cover; }
+.faq-cta-title { font-family: 'Playfair Display', serif; font-size: 24px; color: white; margin-bottom: 11px; }
+.faq-cta-text { color: rgba(255,255,255,0.58); font-size: 14.5px; line-height: 1.65; margin-bottom: 22px; }
+.znany-block { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); }
+.znany-label { color: rgba(255,255,255,0.38); font-size: 10.5px; margin-bottom: 11px; letter-spacing: 1.2px; text-transform: uppercase; }
+.znany-btn { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 11px; padding: 13px 18px; display: flex; align-items: center; gap: 11px; cursor: pointer; transition: border-color 0.2s; }
+.znany-btn:hover { border-color: var(--orange); }
+.znany-btn-text { color: white; font-weight: 600; font-size: 13.5px; }
+.znany-btn-sub { color: rgba(255,255,255,0.38); font-size: 11.5px; }
+.znany-arrow { color: var(--orange); margin-left: auto; font-size: 17px; }
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+#contact { background: var(--off-white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 52px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 22px; }
+.contact-item { display: flex; align-items: flex-start; gap: 18px; }
+.contact-icon { width: 50px; height: 50px; background: var(--navy); border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0; }
+.contact-label { font-size: 11px; color: var(--gray); font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 3px; }
+.contact-val { font-size: 15.5px; color: var(--navy); font-weight: 500; }
+.map-img { width: 100%; height: 190px; border-radius: var(--radius); overflow: hidden; margin-top: 22px; box-shadow: var(--shadow); }
+.map-img img { width: 100%; height: 100%; object-fit: cover; }
+.contact-form { display: flex; flex-direction: column; gap: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group label { font-size: 12.5px; font-weight: 700; color: var(--navy); letter-spacing: 0.3px; }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 13px 16px; border: 1.5px solid var(--gray-light);
+  border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif;
+  font-size: 14.5px; color: var(--text); background: white; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 0 3px rgba(244,123,32,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-consent { display: flex; gap: 11px; align-items: flex-start; }
+.form-consent input[type="checkbox"] { margin-top: 3px; accent-color: var(--orange); width: 15px; height: 15px; flex-shrink: 0; }
+.form-consent label { font-size: 12.5px; color: var(--gray); line-height: 1.55; }
+.btn-submit {
+  background: var(--orange); color: white; border: none;
+  padding: 16px 32px; border-radius: 50px; font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.3s; width: 100%;
+  box-shadow: 0 4px 16px rgba(244,123,32,0.3);
+}
+.btn-submit:hover { background: #e06910; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(244,123,32,0.4); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer { background: var(--navy); padding: 72px 80px 36px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 52px; margin-bottom: 52px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 14px; font-weight: 800; }
+.footer-logo span { color: var(--orange); }
+.footer-tagline { color: rgba(255,255,255,0.48); font-size: 13.5px; line-height: 1.7; max-width: 250px; margin-bottom: 22px; }
+.footer-socials { display: flex; gap: 10px; }
+.footer-social { width: 38px; height: 38px; background: rgba(255,255,255,0.09); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; transition: background 0.2s; }
+.footer-social:hover { background: var(--orange); }
+.footer-col-title { color: white; font-weight: 700; font-size: 14px; margin-bottom: 18px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.footer-links a { color: rgba(255,255,255,0.48); font-size: 13.5px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--orange); }
+.footer-newsletter p { color: rgba(255,255,255,0.48); font-size: 13.5px; line-height: 1.65; margin-bottom: 18px; }
+.footer-newsletter-form { display: flex; gap: 8px; }
+.footer-newsletter-form input { flex: 1; padding: 11px 16px; border: 1.5px solid rgba(255,255,255,0.14); border-radius: 40px; background: rgba(255,255,255,0.07); color: white; font-family: 'DM Sans', sans-serif; font-size: 13.5px; outline: none; }
+.footer-newsletter-form input::placeholder { color: rgba(255,255,255,0.28); }
+.footer-newsletter-form button { background: var(--orange); color: white; border: none; padding: 11px 18px; border-radius: 40px; cursor: pointer; font-size: 13.5px; font-weight: 600; transition: background 0.2s; }
+.footer-newsletter-form button:hover { background: var(--orange-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.09); padding-top: 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.footer-copy { color: rgba(255,255,255,0.28); font-size: 12.5px; }
+.footer-legal { display: flex; gap: 22px; }
+.footer-legal a { color: rgba(255,255,255,0.28); font-size: 12.5px; transition: color 0.2s; }
+.footer-legal a:hover { color: var(--orange); }
+
+/* ══════════════════════════════════════════
+   FLOATING BOOK
+══════════════════════════════════════════ */
+.floating-book {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--orange); color: white;
+  padding: 14px 26px; border-radius: 50px; font-weight: 600; font-size: 14.5px;
+  display: flex; align-items: center; gap: 9px;
+  box-shadow: 0 8px 28px rgba(244,123,32,0.42); z-index: 999;
+  transition: all 0.3s; animation: floatBtn 3s ease-in-out infinite;
+}
+.floating-book:hover { background: var(--navy); animation: none; transform: scale(1.04); }
+@keyframes floatBtn { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+/* ══════════════════════════════════════════
+   REVEAL ANIMATIONS
+══════════════════════════════════════════ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ══════════════════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  #home { padding: 110px 52px 72px; gap: 40px; }
+  .hero-img-wrap { max-width: 460px; }
+}
+@media (max-width: 900px) {
+  nav { width: calc(100% - 32px); top: 10px; gap: 16px; padding: 11px 18px; }
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: center; justify-content: center; gap: 28px; z-index: 998; }
+  .nav-links.open a { font-size: 21px; color: white; }
+  .hamburger { display: flex; z-index: 999; }
+  #home { grid-template-columns: 1fr; padding: 100px 24px 64px; }
+  .hero-visual { display: none; }
+  section { padding: 60px 24px; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .transform-grid { grid-template-columns: 1fr; }
+  .reviews-slider { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .price-table-header, .price-cat-header, .price-item { grid-template-columns: 1fr 90px; }
+  .price-col-head:nth-child(2), .price-col-head:nth-child(3), .price-item-area, .price-item-qty { display: none; }
+  .trust-bar { padding: 22px; gap: 22px; }
+  footer { padding: 52px 24px 28px; }
+  .form-row { grid-template-columns: 1fr; }
+  .floating-book .label { display: none; }
+  .floating-book { padding: 13px 16px; }
+  .hero-actions, .hero-stats { justify-content: center; }
+  .hero-content { text-align: center; }
+  .hero-sub { margin: 0 auto 34px; }
+  .trust-pills { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Dev Banner -->
+<div class="dev-banner">🔒 DEVELOPMENT PREVIEW – noindex · nofollow active | UśMieCH Dental Clinic</div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">Uś<span>M</span>ieCH</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="closeMenu()">Strona główna</a></li>
+    <li><a href="#services" onclick="closeMenu()">Usługi</a></li>
+    <li><a href="#transformations" onclick="closeMenu()">Metamorfozy</a></li>
+    <li><a href="#team" onclick="closeMenu()">Zespół</a></li>
+    <li><a href="#pricing" onclick="closeMenu()">Cennik</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Kontakt</a></li>
+    <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Umów wizytę</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Kalisz & Turek · Pon–Sob 8:00–20:00
+    </div>
+    <h1 class="hero-title">Twój uśmiech<br>w najlepszych<br><em>dłoniach</em></h1>
+    <p class="hero-sub">Nowoczesna stomatologia bez stresu. Komfort, technologia i doświadczenie — od pierwszego uśmiechu po kompleksową rehabilitację.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">📅 Umów wizytę online</a>
+      <a href="#services" class="btn-outline">Poznaj ofertę →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">2k<span>+</span></span><span class="stat-label">Zadowolonych pacjentów</span></div>
+      <div class="stat"><span class="stat-num">15<span>+</span></span><span class="stat-label">Lat doświadczenia</span></div>
+      <div class="stat"><span class="stat-num">11</span><span class="stat-label">Specjalności</span></div>
+      <div class="stat"><span class="stat-num">4.9<span>★</span></span><span class="stat-label">Ocena Google</span></div>
+    </div>
+    <div class="trust-pills">
+      <span class="trust-pill">✅ Bezbolesne leczenie</span>
+      <span class="trust-pill">🏆 Certyfikowani specjaliści</span>
+      <span class="trust-pill">💳 Płatności ratalne</span>
+      <span class="trust-pill">📱 Booking online</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=900&h=620&fit=crop&auto=format&q=85" alt="Profesjonalna opieka dentystyczna">
+    </div>
+    <div class="hero-card card-rating">
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="rating-num">4.98</div>
+        <div class="rating-label">Ocena pacjentów (Google)</div>
+      </div>
+    </div>
+    <div class="hero-card card-booking">
+      <div class="book-icon">🗓️</div>
+      <div>
+        <div class="book-text">Szybka rejestracja</div>
+        <div class="book-sub">Online 24/7 · ZnanyLekarz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-icon">🏥</div>Certyfikowana klinika</div>
+  <div class="trust-item"><div class="trust-icon">😌</div>Bezbolesne leczenie</div>
+  <div class="trust-item"><div class="trust-icon">👶</div>Leczenie dzieci</div>
+  <div class="trust-item"><div class="trust-icon">📱</div>Rezerwacja online</div>
+  <div class="trust-item"><div class="trust-icon">💳</div>Płatności ratalne</div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <span class="section-label">Nasze usługi</span>
+      <h2 class="section-title">Kompleksowa opieka<br>stomatologiczna</h2>
+    </div>
+    <p class="section-sub">Pełen zakres leczenia — od profilaktyki po zaawansowane zabiegi estetyczne i implantologię.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1"><div class="service-number">01</div><div class="service-icon">🦷</div><div class="service-name">Implantologia</div><div class="service-desc">Nowoczesne implanty tytanowe Nobel Biocare. Przywróć pełen uśmiech na całe życie.</div><div class="service-arrow">→</div></div>
+    <div class="service-card reveal reveal-delay-2"><div class="service-number">02</div><div class="service-icon">✨</div><div class="service-name">Stomatologia estetyczna</div><div class="service-desc">Wybielanie, licówki porcelanowe i kompleksowa metamorfoza uśmiechu.</div><div class="service-arrow">→</div></div>
+    <div class="service-card reveal reveal-delay-3"><div class="service-number">03</div><div class="service-icon">📐</div><div class="service-name">Ortodoncja</div><div class="service-desc">Invisalign® i aparaty stałe — dla dzieci i dorosłych, bez ograniczeń wiekowych.</div><div class="service-arrow">→</div></div>
+    <div class="service-card reveal reveal-delay-1"><div class="service-number">04</div><div class="service-icon">🔧</div><div class="service-name">Protetyka</div><div class="service-desc">Korony, mosty i protezy cyrkonowe — przywracamy funkcję i estetykę zgryzu.</div><div class="service-arrow">→</div></div>
+    <div class="service-card reveal reveal-delay-2"><div class="service-number">05</div><div class="service-icon">👶</div><div class="service-name">Stomatologia dziecięca</div><div class="service-desc">Przyjazna atmosfera i dedykowana specjalistka dla Twoich dzieci.</div><div class="service-arrow">→</div></div>
+    <div class="service-card reveal reveal-delay-3"><div class="service-number">06</div><div class="service-icon">🛡️</div><div class="service-name">Profilaktyka</div><div class="service-desc">Higienizacja, fluoryzacja i lakowanie — zadbaj o zdrowie zębów na co dzień.</div><div class="service-arrow">→</div></div>
+  </div>
+</section>
+
+<!-- ══════════ BEFORE / AFTER – INTERACTIVE SLIDER ══════════ -->
+<section id="transformations">
+  <div class="transform-header reveal">
+    <div>
+      <span class="section-label">Metamorfozy</span>
+      <h2 class="section-title">Przeciągnij, by zobaczyć<br><em>prawdziwe rezultaty</em></h2>
+      <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-top:8px;">← Przeciągnij suwak, aby porównać efekty →</p>
+    </div>
+    <a href="#contact" class="btn-primary">Zaplanuj swoją metamorfozę</a>
+  </div>
+  <div class="transform-grid">
+
+    <!-- Card 1 – Invisalign -->
+    <div class="ba-card reveal reveal-delay-1">
+      <div class="ba-slider" id="slider1" data-pos="50">
+        <div class="ba-img-before">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=700&q=82&auto=format&fit=crop&crop=center" alt="Przed leczeniem Invisalign">
+        </div>
+        <div class="ba-img-after" id="after1">
+          <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=700&q=82&auto=format&fit=crop&crop=center" alt="Po leczeniu Invisalign">
+        </div>
+        <div class="ba-divider" id="div1"></div>
+        <div class="ba-handle" id="handle1">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5l-6 7 6 7M16 5l6 7-6 7" stroke="#0D1B3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <span class="ba-label ba-label-before">PRZED</span>
+        <span class="ba-label ba-label-after">PO</span>
+      </div>
+      <div class="ba-info">
+        <div class="ba-treatment">Invisalign®</div>
+        <div class="ba-title">Historia Anny K.</div>
+        <div class="ba-snippet">Od lat byłam wstydliwa z powodu mojego uśmiechu. Dziś nie mogę się nim nachwalić — to zmieniło moje życie.</div>
+        <a href="#contact" class="ba-read-more">Umów konsultację →</a>
+      </div>
+    </div>
+
+    <!-- Card 2 – Invisalign + Wybielanie -->
+    <div class="ba-card reveal reveal-delay-2">
+      <div class="ba-slider" id="slider2" data-pos="50">
+        <div class="ba-img-before">
+          <img src="https://images.unsplash.com/photo-1581585347124-8b45fb7f4a11?w=700&q=82&auto=format&fit=crop&crop=center" alt="Przed">
+        </div>
+        <div class="ba-img-after" id="after2">
+          <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=700&q=82&auto=format&fit=crop&crop=center" alt="Po">
+        </div>
+        <div class="ba-divider" id="div2"></div>
+        <div class="ba-handle" id="handle2">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5l-6 7 6 7M16 5l6 7-6 7" stroke="#0D1B3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <span class="ba-label ba-label-before">PRZED</span>
+        <span class="ba-label ba-label-after">PO</span>
+      </div>
+      <div class="ba-info">
+        <div class="ba-treatment">Invisalign® + Wybielanie</div>
+        <div class="ba-title">Historia Marka W.</div>
+        <div class="ba-snippet">Latami zmagałem się z bólem szczęki. Niewidoczny aparat i wybielanie zmieniły moje życie dosłownie w uśmiech.</div>
+        <a href="#contact" class="ba-read-more">Umów konsultację →</a>
+      </div>
+    </div>
+
+    <!-- Card 3 – Mostek -->
+    <div class="ba-card reveal reveal-delay-3">
+      <div class="ba-slider" id="slider3" data-pos="50">
+        <div class="ba-img-before">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&q=82&auto=format&fit=crop&crop=center" alt="Przed">
+        </div>
+        <div class="ba-img-after" id="after3">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=700&q=82&auto=format&fit=crop&crop=center" alt="Po">
+        </div>
+        <div class="ba-divider" id="div3"></div>
+        <div class="ba-handle" id="handle3">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5l-6 7 6 7M16 5l6 7-6 7" stroke="#0D1B3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <span class="ba-label ba-label-before">PRZED</span>
+        <span class="ba-label ba-label-after">PO</span>
+      </div>
+      <div class="ba-info">
+        <div class="ba-treatment">Mostek cyrkonowy</div>
+        <div class="ba-title">Historia Joanny P.</div>
+        <div class="ba-snippet">Po wypadku straciłam przedni ząb. Dzisiaj nikt — nawet dentysta — nie jest w stanie tego zauważyć.</div>
+        <a href="#contact" class="ba-read-more">Umów konsultację →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ WHY US ══════════ -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-visual reveal">
+      <div class="why-img-circle">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=700&q=85&auto=format&fit=crop" alt="Przyjazny dentysta">
+      </div>
+      <div class="why-card-float c1"><div style="font-size:17px;margin-bottom:3px">⭐</div><div class="cf-val">4.9/5</div><div class="cf-label">Ocena Google</div></div>
+      <div class="why-card-float c2"><div style="font-size:17px;margin-bottom:3px">🏆</div><div class="cf-val">Top 3</div><div class="cf-label">Klinika w regionie</div></div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <span class="section-label">Dlaczego my?</span>
+      <h2 class="section-title">Dbamy o Ciebie<br><em>i Twój komfort</em></h2>
+      <p class="section-sub">Wiemy, że wizyta u dentysty może być stresująca. Dlatego stworzyliśmy miejsce, w którym czujesz się bezpiecznie od pierwszego kroku.</p>
+      <div class="why-features">
+        <div class="why-feat"><div class="why-feat-icon">😌</div><div><div class="why-feat-title">Bezbolesne leczenie</div><div class="why-feat-text">Najnowocześniejsze techniki znieczulenia. Twój komfort jest dla nas absolutnym priorytetem.</div></div></div>
+        <div class="why-feat"><div class="why-feat-icon">👨‍⚕️</div><div><div class="why-feat-title">Doświadczeni specjaliści</div><div class="why-feat-text">Nasz zespół regularnie szkoli się na prestiżowych konferencjach w Polsce i za granicą.</div></div></div>
+        <div class="why-feat"><div class="why-feat-icon">⚡</div><div><div class="why-feat-title">Nowoczesny sprzęt</div><div class="why-feat-text">RTG cyfrowe, laser, skanery 3D — technologia w służbie Twojego zdrowia i bezpieczeństwa.</div></div></div>
+        <div class="why-feat"><div class="why-feat-icon">💰</div><div><div class="why-feat-title">Przystępne ceny & raty</div><div class="why-feat-text">Elastyczne plany płatności. Zdrowy i piękny uśmiech dostępny dla każdego.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section id="team">
+  <div class="team-header reveal">
+    <div><span class="section-label">Nasz zespół</span><h2 class="section-title">Poznaj lekarzy,<br>którym ufasz</h2></div>
+    <p class="section-sub">Nasi specjaliści traktują każdego pacjenta z pełnym zaangażowaniem i indywidualną troską.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal reveal-delay-1">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=85&auto=format&fit=crop&crop=top" alt="dr Anna Nowak">
+        <div class="team-overlay"><div class="team-overlay-text">Specjalista implantologii i chirurgii stomatologicznej. Ponad 12 lat doświadczenia.</div><a href="#contact" class="team-overlay-btn">Umów wizytę</a></div>
+      </div>
+      <div class="team-info"><div class="team-name">dr n. med. Anna Nowak</div><div class="team-role">Implantologia · Chirurgia</div></div>
+    </div>
+    <div class="team-card reveal reveal-delay-2">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=85&auto=format&fit=crop&crop=top" alt="dr Jan Kowalski">
+        <div class="team-overlay"><div class="team-overlay-text">Ekspert ortodoncji i stomatologii estetycznej. Certyfikowany provider Invisalign.</div><a href="#contact" class="team-overlay-btn">Umów wizytę</a></div>
+      </div>
+      <div class="team-info"><div class="team-name">dr Jan Kowalski</div><div class="team-role">Ortodoncja · Estetyczna</div></div>
+    </div>
+    <div class="team-card reveal reveal-delay-3">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=85&auto=format&fit=crop&crop=top" alt="lek. Marta Wiśniewska">
+        <div class="team-overlay"><div class="team-overlay-text">Specjalistka stomatologii dziecięcej. Pomaga maluchom polubić dentystę.</div><a href="#contact" class="team-overlay-btn">Umów wizytę</a></div>
+      </div>
+      <div class="team-info"><div class="team-name">lek. dent. Marta Wiśniewska</div><div class="team-role">Stomatologia dziecięca</div></div>
+    </div>
+    <div class="team-card reveal reveal-delay-4">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=85&auto=format&fit=crop&crop=top" alt="dr Piotr Zając">
+        <div class="team-overlay"><div class="team-overlay-text">Specjalista protetyki i odbudowy zębów. Mistrz w tworzeniu naturalnych uśmiechów.</div><a href="#contact" class="team-overlay-btn">Umów wizytę</a></div>
+      </div>
+      <div class="team-info"><div class="team-name">dr Piotr Zając</div><div class="team-role">Protetyka · Endodoncja</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <span class="section-label">Opinie pacjentów</span>
+    <h2 class="section-title">Co mówią o nas<br><em>nasi pacjenci</em></h2>
+  </div>
+  <div class="reviews-slider">
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-treatment">Invisalign</div>
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Przez całe życie wstydziłam się swojego uśmiechu. Dzięki tej klinice po 14 miesiącach mam zęby, o jakich marzyłam. Personel niesamowicie ciepły i profesjonalny.</div>
+      <div class="review-author">
+        <div class="review-avatar"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80&auto=format&fit=crop&crop=face" alt="Agnieszka M."></div>
+        <div><div class="review-name">Agnieszka M.</div><div class="review-date">2 miesiące temu · Google</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-treatment">Implant</div>
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Bałem się implantów jak ognia. Pani doktor wyjaśniła wszystko krok po kroku, zanim w ogóle zaczęliśmy. Zabieg był zupełnie bezbolesny. Polecam z całego serca!</div>
+      <div class="review-author">
+        <div class="review-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&crop=face" alt="Tomasz K."></div>
+        <div><div class="review-name">Tomasz K.</div><div class="review-date">1 miesiąc temu · ZnanyLekarz</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-treatment">Stom. dziecięca</div>
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Moja córka płakała na samą myśl o dentyście. Po pierwszej wizycie u pani Marty sama pyta, kiedy wrócimy. To mówi wszystko — magiczna atmosfera!</div>
+      <div class="review-author">
+        <div class="review-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&auto=format&fit=crop&crop=face" alt="Ewa P."></div>
+        <div><div class="review-name">Ewa P.</div><div class="review-date">3 tygodnie temu · Google</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-source-row reveal">
+    <div class="source-badge">⭐ <strong>4.98/5</strong> &nbsp;·&nbsp; 200+ opinii na <strong>Google</strong></div>
+    <div class="source-badge">🩺 <strong>4.9/5</strong> &nbsp;·&nbsp; Polecany na <strong>ZnanyLekarz.pl</strong></div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section id="pricing">
+  <div class="pricing-header reveal">
+    <span class="section-label">Cennik</span>
+    <h2 class="section-title">Przejrzyste ceny,<br><em>bez niespodzianek</em></h2>
+    <p class="section-sub">Ceny orientacyjne. Dokładna wycena zawsze po bezpłatnej konsultacji.</p>
+  </div>
+  <div class="reveal">
+    <div class="price-search"><span>🔍</span><input type="text" id="priceSearch" placeholder="Szukaj zabiegu..." oninput="filterPrices(this.value)"></div>
+    <div class="price-table">
+      <div class="price-table-header"><div class="price-col-head">Nazwa zabiegu</div><div class="price-col-head">Obszar</div><div class="price-col-head">Aplikacje</div><div class="price-col-head">Cena</div></div>
+      <div class="price-category"><div class="price-cat-header" onclick="toggleCat('impl')"><div class="price-cat-name">🦷 IMPLANTOLOGIA</div><div style="flex:1"></div><div class="price-cat-toggle" id="tog-impl">+</div></div><div class="price-items" id="items-impl"><div class="price-item"><div class="price-item-name">Konsultacja implantologiczna</div><div class="price-item-area">Cały łuk</div><div class="price-item-qty">1</div><div class="price-item-price">Bezpłatna</div></div><div class="price-item"><div class="price-item-name">Implant tytanowy (Nobel Biocare)</div><div class="price-item-area">Jeden ząb</div><div class="price-item-qty">1</div><div class="price-item-price">od 3500 zł</div></div><div class="price-item"><div class="price-item-name">Korona cyrkonowa na implant</div><div class="price-item-area">Jeden ząb</div><div class="price-item-qty">1</div><div class="price-item-price">od 2200 zł</div></div><div class="price-item"><div class="price-item-name">Augmentacja kości</div><div class="price-item-area">Lokalnie</div><div class="price-item-qty">1</div><div class="price-item-price">od 1500 zł</div></div></div></div>
+      <div class="price-category"><div class="price-cat-header" onclick="toggleCat('ort')"><div class="price-cat-name">📐 ORTODONCJA</div><div style="flex:1"></div><div class="price-cat-toggle" id="tog-ort">+</div></div><div class="price-items" id="items-ort"><div class="price-item"><div class="price-item-name">Konsultacja ortodontyczna</div><div class="price-item-area">Cały łuk</div><div class="price-item-qty">1</div><div class="price-item-price">Bezpłatna</div></div><div class="price-item"><div class="price-item-name">Invisalign® Lite</div><div class="price-item-area">Jeden łuk</div><div class="price-item-qty">do 14 szt.</div><div class="price-item-price">od 5000 zł</div></div><div class="price-item"><div class="price-item-name">Invisalign® Full</div><div class="price-item-area">Oba łuki</div><div class="price-item-qty">nielimitowane</div><div class="price-item-price">od 12000 zł</div></div><div class="price-item"><div class="price-item-name">Aparat stały metalowy</div><div class="price-item-area">Oba łuki</div><div class="price-item-qty">pełne leczenie</div><div class="price-item-price">od 4500 zł</div></div></div></div>
+      <div class="price-category"><div class="price-cat-header" onclick="toggleCat('estet')"><div class="price-cat-name">✨ STOMATOLOGIA ESTETYCZNA</div><div style="flex:1"></div><div class="price-cat-toggle" id="tog-estet">+</div></div><div class="price-items" id="items-estet"><div class="price-item"><div class="price-item-name">Wybielanie nakładkowe</div><div class="price-item-area">Oba łuki</div><div class="price-item-qty">do 4 tyg.</div><div class="price-item-price">od 800 zł</div></div><div class="price-item"><div class="price-item-name">Wybielanie gabinetowe (Beyond)</div><div class="price-item-area">Oba łuki</div><div class="price-item-qty">1 sesja</div><div class="price-item-price">od 1200 zł</div></div><div class="price-item"><div class="price-item-name">Licówka porcelanowa</div><div class="price-item-area">1 ząb</div><div class="price-item-qty">1</div><div class="price-item-price">od 1800 zł</div></div><div class="price-item"><div class="price-item-name">Licówka kompozytowa</div><div class="price-item-area">1 ząb</div><div class="price-item-qty">1</div><div class="price-item-price">od 600 zł</div></div></div></div>
+      <div class="price-category"><div class="price-cat-header" onclick="toggleCat('prof')"><div class="price-cat-name">🛡️ PROFILAKTYKA</div><div style="flex:1"></div><div class="price-cat-toggle" id="tog-prof">+</div></div><div class="price-items" id="items-prof"><div class="price-item"><div class="price-item-name">Skaling + piaskowanie</div><div class="price-item-area">Cały łuk</div><div class="price-item-qty">1</div><div class="price-item-price">od 300 zł</div></div><div class="price-item"><div class="price-item-name">Fluoryzacja</div><div class="price-item-area">Cały łuk</div><div class="price-item-qty">1</div><div class="price-item-price">od 120 zł</div></div><div class="price-item"><div class="price-item-name">Lakowanie bruzd</div><div class="price-item-area">1 ząb</div><div class="price-item-qty">1</div><div class="price-item-price">od 80 zł</div></div></div></div>
+    </div>
+    <a href="#" class="price-download">⬇ Pobierz pełny cennik PDF</a>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section id="faq">
+  <div class="reveal"><span class="section-label">FAQ</span><h2 class="section-title">Najczęściej zadawane<br><em>pytania</em></h2></div>
+  <div class="faq-grid">
+    <div class="faq-list reveal">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Czy leczenie u dentysty boli?</span><span class="faq-icon">+</span></div><div class="faq-a">Stosujemy nowoczesne środki znieczulające i techniki minimalizujące dyskomfort. Większość pacjentów nie odczuwa bólu podczas zabiegu — tylko delikatny ucisk.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Jak umówić wizytę online?</span><span class="faq-icon">+</span></div><div class="faq-a">Przez formularz na naszej stronie, przez portal ZnanyLekarz.pl lub telefonicznie. Oddzwonimy do Ciebie w ciągu 2 godzin w dni robocze.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Czy przyjmujecie dzieci?</span><span class="faq-icon">+</span></div><div class="faq-a">Tak! Mamy dedykowaną specjalistkę stomatologii dziecięcej. Gabinetik dla dzieci jest urządzony w przyjazny sposób, aby maluszki czuły się bezpiecznie i komfortowo.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Czy można płacić w ratach?</span><span class="faq-icon">+</span></div><div class="faq-a">Oferujemy elastyczne plany ratalne. Współpracujemy z kilkoma instytucjami finansowymi, dzięki czemu każdy może zadbać o swój uśmiech.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Jak długo trwa leczenie Invisalign?</span><span class="faq-icon">+</span></div><div class="faq-a">Czas leczenia zależy od przypadku — od kilku miesięcy (Lite) do ok. 1,5–2 lat (Full). Dokładny czas określamy po wykonaniu skanu 3D.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Czy pierwsza konsultacja jest bezpłatna?</span><span class="faq-icon">+</span></div><div class="faq-a">Tak! Pierwsza konsultacja implantologiczna i ortodontyczna jest całkowicie bezpłatna — podejmij decyzję bez żadnych zobowiązań.</div></div>
+    </div>
+    <div class="faq-cta-box reveal reveal-delay-2">
+      <div class="faq-cta-img">
+        <img src="https://plus.unsplash.com/premium_photo-1682097288491-7e926a30cd0b?q=80&w=870&auto=format&fit=crop" alt="Nasz gabinet">
+      </div>
+      <div class="faq-cta-title">Masz inne pytanie?</div>
+      <div class="faq-cta-text">Nie możesz znaleźć odpowiedzi? Napisz lub zadzwoń — odpowiemy w ciągu kilku godzin.</div>
+      <a href="#contact" class="btn-primary" style="justify-content:center;width:100%">Skontaktuj się →</a>
+      <div class="znany-block">
+        <div class="znany-label">Zarezerwuj też przez</div>
+        <a href="#" class="znany-btn">
+          <span style="font-size:22px">🩺</span>
+          <div><div class="znany-btn-text">ZnanyLekarz.pl</div><div class="znany-btn-sub">Opinie, terminy, rezerwacja online</div></div>
+          <span class="znany-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="reveal"><span class="section-label">Kontakt</span><h2 class="section-title">Umów wizytę lub<br><em>napisz do nas</em></h2></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info">
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Kalisz – siedziba główna</div><div class="contact-val">ul. Przykładowa 12, 62-800 Kalisz</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Turek – oddział</div><div class="contact-val">ul. Gabinety 5, 62-700 Turek</div></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-label">Telefon</div><div class="contact-val">+48 62 000 00 00</div></div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-label">E-mail</div><div class="contact-val">kontakt@usmiechdental.pl</div></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div><div class="contact-label">Godziny otwarcia</div><div class="contact-val">Pon–Pt: 8:00–20:00 · Sob: 9:00–14:00</div></div></div>
+      </div>
+      <div class="map-img"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80&auto=format&fit=crop" alt="Lokalizacja kliniki"></div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Imię i nazwisko *</label><input type="text" placeholder="Jan Kowalski" required></div>
+          <div class="form-group"><label>Telefon *</label><input type="tel" placeholder="+48 600 000 000" required></div>
+        </div>
+        <div class="form-group"><label>E-mail</label><input type="email" placeholder="jan@example.com"></div>
+        <div class="form-group"><label>Usługa / specjalność</label><select><option value="">– Wybierz –</option><option>Implantologia</option><option>Ortodoncja / Invisalign</option><option>Stomatologia estetyczna</option><option>Stomatologia dziecięca</option><option>Protetyka</option><option>Profilaktyka / Higiena</option><option>Endodoncja</option><option>Inne</option></select></div>
+        <div class="form-group"><label>Gabinet</label><select><option value="">– Wybierz lokalizację –</option><option>Kalisz</option><option>Turek</option></select></div>
+        <div class="form-group"><label>Wiadomość</label><textarea placeholder="Opisz swoje potrzeby lub zadaj pytanie..."></textarea></div>
+        <div class="form-consent"><input type="checkbox" id="consent" required><label for="consent">Wyrażam zgodę na przetwarzanie moich danych osobowych w celu umówienia wizyty zgodnie z RODO. *</label></div>
+        <button type="submit" class="btn-submit" id="submitBtn">📅 Wyślij zapytanie o wizytę</button>
+        <div id="formSuccess" style="display:none;background:rgba(34,197,94,0.1);border:1.5px solid rgba(34,197,94,0.3);color:#16a34a;padding:16px;border-radius:12px;text-align:center;font-weight:600;">✅ Dziękujemy! Skontaktujemy się w ciągu 2 godzin roboczych.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Uś<span>M</span>ieCH</div>
+      <div class="footer-tagline">Centrum stomatologiczne Kalisz & Turek. Kompleksowa opieka dla całej rodziny w przyjaznej, nowoczesnej atmosferze.</div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">📘</a>
+        <a href="#" class="footer-social">📸</a>
+        <a href="#" class="footer-social">🩺</a>
+      </div>
+    </div>
+    <div><div class="footer-col-title">Usługi</div><ul class="footer-links"><li><a href="#services">Implantologia</a></li><li><a href="#services">Ortodoncja</a></li><li><a href="#services">Stom. estetyczna</a></li><li><a href="#services">Protetyka</a></li><li><a href="#services">Stom. dziecięca</a></li><li><a href="#services">Profilaktyka</a></li></ul></div>
+    <div><div class="footer-col-title">Klinika</div><ul class="footer-links"><li><a href="#why">O nas</a></li><li><a href="#team">Zespół</a></li><li><a href="#transformations">Metamorfozy</a></li><li><a href="#pricing">Cennik</a></li><li><a href="#reviews">Opinie</a></li><li><a href="#contact">Kontakt</a></li></ul></div>
+    <div><div class="footer-col-title">Newsletter</div><div class="footer-newsletter"><p>Porady dotyczące zdrowia jamy ustnej i informacje o promocjach prosto na Twój e-mail.</p><div class="footer-newsletter-form"><input type="email" placeholder="Twój e-mail"><button>→</button></div></div></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 UśMieCH Dental Clinic · Kalisz & Turek. Wszelkie prawa zastrzeżone.</div>
+    <div class="footer-legal"><a href="#">Polityka prywatności</a><a href="#">RODO</a><a href="#">Regulamin</a></div>
+  </div>
+</footer>
+
+<a href="#contact" class="floating-book">📅 <span class="label">Umów wizytę</span></a>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ── Scroll nav ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── Mobile menu ── */
+function toggleMenu() {
+  const links = document.getElementById('navLinks');
+  links.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+/* ── Reveal on scroll ── */
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(r => revObs.observe(r));
+
+/* ── Before/After Slider ── */
+function initSlider(sliderId) {
+  const slider = document.getElementById('slider' + sliderId);
+  const afterEl = document.getElementById('after' + sliderId);
+  const divEl = document.getElementById('div' + sliderId);
+  const handleEl = document.getElementById('handle' + sliderId);
+  if (!slider) return;
+
+  let dragging = false;
+  let pos = 50;
+
+  function setPos(x) {
+    const rect = slider.getBoundingClientRect();
+    let pct = Math.max(2, Math.min(98, ((x - rect.left) / rect.width) * 100));
+    pos = pct;
+    afterEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    divEl.style.left = pct + '%';
+    handleEl.style.left = pct + '%';
+  }
+
+  // Mouse
+  slider.addEventListener('mousedown', (e) => { dragging = true; setPos(e.clientX); e.preventDefault(); });
+  window.addEventListener('mousemove', (e) => { if (dragging) setPos(e.clientX); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  // Touch
+  slider.addEventListener('touchstart', (e) => { dragging = true; setPos(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchmove', (e) => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchend', () => { dragging = false; });
+
+  // Init
+  setPos(slider.getBoundingClientRect().left + slider.getBoundingClientRect().width * 0.5);
+}
+initSlider(1); initSlider(2); initSlider(3);
+
+/* ── Price accordion ── */
+function toggleCat(id) {
+  const items = document.getElementById('items-' + id);
+  const tog = document.getElementById('tog-' + id);
+  const hdr = tog.closest('.price-cat-header');
+  const isOpen = items.classList.toggle('open');
+  hdr.classList.toggle('active', isOpen);
+}
+
+/* ── Price search ── */
+function filterPrices(val) {
+  val = val.toLowerCase();
+  document.querySelectorAll('.price-item').forEach(item => {
+    item.style.display = item.querySelector('.price-item-name').textContent.toLowerCase().includes(val) ? '' : 'none';
+  });
+  if (val) {
+    document.querySelectorAll('.price-items').forEach(g => g.classList.add('open'));
+    document.querySelectorAll('.price-cat-header').forEach(h => h.classList.add('active'));
+  }
+}
+
+/* ── FAQ ── */
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ── Form submit ── */
+function handleForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '⏳ Wysyłanie...'; btn.disabled = true;
+  setTimeout(() => { btn.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; }, 1500);
+}
+
+/* ── Smooth scroll ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
